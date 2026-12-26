@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Heat and flood mapping rover · Mia Andreu</title>
+    <meta name="description" content="A low-cost rover designed to measure heat and standing water at sidewalk level. Designed and simulated by HeatWave Robotics at NYU Tandon; not built yet.">
+    <meta name="theme-color" content="#0E3F43">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="plot" id="plot" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L17 7M9 7h8v8"/></symbol>
+</svg>
+
+<header class="strip">
+    <a class="strip-home" href="index.html"><span class="bullet" aria-hidden="true">M</span><span class="strip-name">Mia Andreu</span></a>
+    <a class="strip-back" href="index.html#projects"><svg aria-hidden="true"><use href="#i-back"/></svg><span>Back to index</span></a>
+</header>
+
+<main class="cs-wrap">
+<article class="cs-sheet">
+    <div class="refs" aria-hidden="true">
+        <div class="t"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+        <div class="l"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+        <div class="r"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+        <div class="b"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+    </div>
+    <div class="cs-top">
+        <div>
+            <h1 class="cs-title">A rover for heat and standing water at sidewalk level</h1>
+            <p class="cs-lede">A low-cost rover designed to measure heat and standing water at sidewalk level, where city-scale data is too coarse.</p>
+        </div>
+        <div class="cs-no"><b>P-106</b><span>Sheet 6 of 10</span></div>
+    </div>
+
+    <dl class="facts">
+        <div><dt>Station</dt><dd><span class="code">BKN</span> NYU Tandon, Brooklyn</dd></div>
+        <div><dt>UN goal</dt><dd>SDG 11, Sustainable Cities and Communities</dd></div>
+        <div><dt>When</dt><dd>Fall 2026 – present</dd></div>
+        <div><dt>Where</dt><dd>NYU Tandon, Brooklyn</dd></div>
+        <div><dt>Team</dt><dd>HeatWave Robotics (Team B07), 5 students</dd></div>
+        <div><dt>Method</dt><dd>Design and simulation. Not built yet.</dd></div>
+        <div><dt>Tool</dt><dd>MuJoCo, ROS 2, RViz, Python</dd></div>
+        </dl>
+
+    <figure class="cs-hero">
+        <video src="images/rover-video-specs.mp4" poster="images/web/poster-rover-video-specs.jpg" controls muted playsinline preload="none" aria-label="Animation that walks through each part of the rover design and its specifications"></video>
+    </figure>
+    <figcaption class="fig">FIG. 1 — Rover design and component specifications</figcaption>
+
+    <div class="cs-body">
+        <h2>The problem</h2>
+        <p>Existing monitoring can't show how heat and shallow flooding vary along a sidewalk. City-scale data is too coarse for that. Our rover is meant to collect located readings of temperature, humidity, shade and standing water, then export them to GeoFlood Studio.</p>
+        <p><strong>Status:</strong> the design is complete enough to start procurement, but the rover is not built yet. <strong>Every result on this page is from simulation.</strong> Nothing has been measured on a real rover.</p>
+
+        <h2>The team</h2>
+        <p>We are HeatWave Robotics, Team B07. I worked on lidar and sensor simulation. The chassis, PCB, power and sampling work was done by the team, not by me.</p>
+        <div class="team">
+            <div><strong>Sofía Celorio Vicente</strong></div>
+            <div><strong>Mia Andreu</strong></div>
+            <div><strong>Yeli Kourouma</strong></div>
+            <div><strong>Ferenc Mike</strong></div>
+            <div><strong>Michael Forte</strong></div>
+            <div><strong>Yuki Miura</strong>Mentor</div>
+            <div><strong>Ludovic Righetti</strong>Mentor</div>
+        </div>
+
+        <h2>The design</h2>
+        <p>We went through four revisions between October 21 and December 9, 2026. The early versions were too heavy and too expensive.</p>
+        <figure style="max-width:100%">
+            <img src="images/web/rover-02-design-evolution.jpg" width="2000" height="706" alt="Four rover design revisions shown side by side, from the October 2026 version to the December 2026 version" loading="lazy">
+        </figure>
+        <figcaption class="fig">FIG. 2 — Four design revisions, October to December 2026</figcaption>
+        <dl class="spec">
+            <div><dt>Size</dt><dd>589 × 406 × 521 mm</dd></div>
+            <div><dt>Estimated mass</dt><dd>12.25 kg, against a 23 kg limit</dd></div>
+            <div><dt>Estimated parts cost</dt><dd>$1,128.94, against a $1,500 budget. This is before shipping, taxes and tariffs.</dd></div>
+            <div><dt>Target mission length</dt><dd>60 minutes or more</dd></div>
+        </dl>
+        <figure style="max-width:560px">
+            <img src="images/web/rover-03-side-view-dimensions.jpg" width="2000" height="1516" alt="Side view drawing of the rover with its overall dimensions marked" loading="lazy">
+        </figure>
+        <figcaption class="fig">FIG. 3 — Side view with overall dimensions</figcaption>
+
+        <h2>What I did: finding water with lidar</h2>
+        <p>Water returns a much weaker lidar signal than dry concrete. I simulated a downward-tilted lidar to find an angle where that drop is readable. In simulation, <strong>30 degrees</strong> worked best. The model assumes dry concrete reflects 35% of the signal and submerged concrete reflects 18%. In simulation, the puddle was detected 0.3 m ahead in 3 of 3 runs.</p>
+        <figure>
+            <video src="images/rover-video-puddle-30deg.mp4" poster="images/web/poster-rover-video-puddle-30deg.jpg" controls muted playsinline preload="none" aria-label="Simulation of the rover stopping when its 30 degree lidar detects a puddle"></video>
+        </figure>
+        <figcaption class="fig">FIG. 4 — Water detected with the lidar tilted 30 degrees</figcaption>
+        <figure>
+            <video src="images/rover-video-puddle-10deg.mp4" poster="images/web/poster-rover-video-puddle-10deg.jpg" controls muted playsinline preload="none" aria-label="Earlier simulation of puddle detection with the lidar tilted 10 degrees"></video>
+        </figure>
+        <figcaption class="fig">FIG. 5 — Earlier run with the lidar tilted 10 degrees</figcaption>
+        <figure>
+            <img src="images/web/rover-04-lidar-intensity-plot.jpg" width="2000" height="1147" alt="Plot of simulated lidar intensity along the ground, with a low flat section where the beam crosses the puddle" loading="lazy">
+        </figure>
+        <figcaption class="fig">FIG. 6 — Simulated lidar intensity: the low flat section is the puddle</figcaption>
+        <p>These numbers come from a model with assumed reflectivities. They show the idea can work. They don't show that it will on wet campus concrete.</p>
+
+        <h2>What I did: mapping shade and temperature</h2>
+        <p>I modeled a plaza with buildings, trees and a known sun position. The simulation draws a line from the ground to the sun and marks the spot as shade if something blocks it. In simulation, the camera matched true shade on 97% of ground pixels. Temperature along the route is modeled with a 1 °C difference between sun and shade.</p>
+        <figure>
+            <video src="images/rover-video-shade.mp4" poster="images/web/poster-rover-video-shade.jpg" controls muted playsinline preload="none" aria-label="Simulated street with buildings and trees casting shadows"></video>
+        </figure>
+        <figcaption class="fig">FIG. 7 — Simulated street used to test shade detection</figcaption>
+        <figure>
+            <img src="images/web/rover-07-shade-temperature-map.jpg" width="2000" height="1180" alt="Top-down view of the simulated plaza with shaded areas in black and the rover route drawn as a line that runs from red in the shade to purple in the sun" loading="lazy">
+        </figure>
+        <figcaption class="fig">FIG. 8 — Shade map with modeled temperature along the route. Red is cooler, purple is warmer</figcaption>
+        <p>The 1 °C sun-to-shade difference is a modeling assumption, not a measurement.</p>
+
+        <h2>More simulation runs</h2>
+        <figure>
+            <video src="images/rover-video-park-drive.mp4" poster="images/web/poster-rover-video-park-drive.jpg" controls muted playsinline preload="none" aria-label="Simulated rover driving among trees and puddles"></video>
+        </figure>
+        <figcaption class="fig">FIG. 9 — Rover driving through a scene with trees and puddles</figcaption>
+        <figure>
+            <video src="images/rover-video-rviz-scan.mp4" poster="images/web/poster-rover-video-rviz-scan.jpg" controls muted playsinline preload="none" aria-label="RViz view of the simulated scan data"></video>
+        </figure>
+        <figcaption class="fig">FIG. 10 — RViz view during a simulation run</figcaption>
+
+        <h2>Interim design report</h2>
+        <p>Our team's full report covers requirements, concept selection, drivetrain sizing, electronics, cost and the test plan.</p>
+        <p><a class="btn btn-line" href="heatwave-interim-design-report.pdf" target="_blank" rel="noopener">Read the report (PDF) <svg aria-hidden="true"><use href="#i-out"/></svg></a></p>
+
+        <h2>What comes next</h2>
+        <ul>
+            <li>Test the real LD19 lidar on campus ground</li>
+            <li>Use a VEML7700 light sensor to detect shade on the real rover</li>
+            <li>Campus field testing is planned for April 2027</li>
+        </ul>
+        <p class="takeaway">The design fits its mass and budget limits on paper, and the lidar and shade ideas work in simulation. Whether they work on a real sidewalk is still untested.</p>
+        <p class="bars-note">Simulation code written with AI assistance.</p>
+
+        <div class="tags">
+            <span class="tag">MUJOCO</span><span class="tag">ROS 2</span><span class="tag">RVIZ</span><span class="tag">PYTHON</span><span class="tag">LIDAR</span><span class="tag">SDG 11</span><span class="tag">SIMULATION</span>
+        </div>
+    </div>
+
+    <a class="next" href="fetch-robot.html">
+        <span><span class="next-lbl">NEXT SHEET · P-107</span><span class="next-name">Find-and-fetch robot</span></span>
+        <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+</article>
+</main>
+
+<footer class="foot" style="max-width:1040px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)">
+    <p>© 2026 Mia Andreu</p>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#contact">Contact</a><a href="mia-andreu-resume.pdf" download>CV</a></nav>
+</footer>
+<script>
+(function(){
+    const plot=document.getElementById('plot');
+    const hs=[...document.querySelectorAll('.cs-body h2')];
+    hs.forEach(h=>{ if(h.getBoundingClientRect().top>innerHeight*0.85) h.classList.add('pre'); });
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.remove('pre')})},{threshold:.15,rootMargin:'0px 0px -10% 0px'});
+    hs.forEach(h=>io.observe(h));
+    let t=false;
+    function up(){ t=false; const h=document.documentElement.scrollHeight-innerHeight; plot.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'; }
+    addEventListener('scroll',()=>{ if(!t){ t=true; requestAnimationFrame(up); } },{passive:true});
+    up();
+})();
+</script>
+</body>
+</html>

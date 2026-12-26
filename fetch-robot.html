@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Find-and-fetch robot · Mia Andreu</title>
+    <meta name="description" content="Type an object's name and a LeKiwi robot finds it, drives over and picks it up using one ordinary camera and no depth sensor. NYU Tandon, ROB-GY 6003.">
+    <meta name="theme-color" content="#0E3F43">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="plot" id="plot" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L17 7M9 7h8v8"/></symbol>
+</svg>
+
+<header class="strip">
+    <a class="strip-home" href="index.html"><span class="bullet" aria-hidden="true">M</span><span class="strip-name">Mia Andreu</span></a>
+    <a class="strip-back" href="index.html#projects"><svg aria-hidden="true"><use href="#i-back"/></svg><span>Back to index</span></a>
+</header>
+
+<main class="cs-wrap">
+<article class="cs-sheet">
+    <div class="refs" aria-hidden="true">
+        <div class="t"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+        <div class="l"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+        <div class="r"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+        <div class="b"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+    </div>
+    <div class="cs-top">
+        <div>
+            <h1 class="cs-title">A robot that fetches what you name, using one camera</h1>
+            <p class="cs-lede">Type the name of an object and the robot finds it, drives over and picks it up, using one ordinary camera and no depth sensor.</p>
+        </div>
+        <div class="cs-no"><b>P-107</b><span>Sheet 7 of 10</span></div>
+    </div>
+
+    <dl class="facts">
+        <div><dt>Station</dt><dd><span class="code">BKN</span> NYU Tandon, Brooklyn</dd></div>
+        <div><dt>When</dt><dd>Fall 2026</dd></div>
+        <div><dt>Where</dt><dd>ROB-GY 6003 Foundations of Robotics (graduate course), NYU Tandon</dd></div>
+        <div><dt>Team</dt><dd>Mia Andreu, Megan Chang, Walter Kimball</dd></div>
+        <div><dt>Method</dt><dd>Typed-name object detection with single-camera mapping</dd></div>
+        <div><dt>Tool</dt><dd>LeKiwi mobile robot, ORB-SLAM3, YOLOE, inverse kinematics</dd></div>
+        </dl>
+
+    <figure class="cs-hero">
+        <img src="images/web/fetch-13-holding-bottle.jpg" width="1920" height="1080" alt="The LeKiwi robot gripping the water bottle it was asked to find">
+    </figure>
+    <figcaption class="fig">FIG. 1 — The robot holding the bottle it was asked to find</figcaption>
+
+    <div class="cs-body">
+        <h2>What it does</h2>
+        <p>Type the name of an object and the robot finds it, drives over and picks it up. It uses one ordinary camera and no depth sensor. Our course project title was &ldquo;Put That Thing Back Where It Came From or So Help Me.&rdquo;</p>
+        <p>In the bottle and tissue box demos below, a person presses Enter to approve the pickup. We would not call this robot fully autonomous.</p>
+        <figure>
+            <video src="images/fetch-11-bottle-pickup-short.mp4" poster="images/web/poster-fetch-11-bottle-pickup-short.jpg" controls muted playsinline preload="none" aria-label="The robot picking up the water bottle"></video>
+        </figure>
+        <figcaption class="fig">FIG. 2 — Picking up the bottle, real time</figcaption>
+
+        <h2>The team</h2>
+        <p>I applied YOLOE so the robot could find an object from its typed name, and I ran the water bottle tests. The mapping, motion planning and tissue box tests were the team's work. We built this for ROB-GY 6003 Foundations of Robotics, a graduate course at NYU Tandon.</p>
+        <div class="team">
+            <div><strong>Mia Andreu</strong></div>
+            <div><strong>Megan Chang</strong></div>
+            <div><strong>Walter Kimball</strong></div>
+        </div>
+
+        <h2>The robot and its target</h2>
+        <figure>
+            <img src="images/web/fetch-03-robot-and-bottle.jpg" width="1920" height="1080" alt="The LeKiwi robot on a floor facing a water bottle, its target" loading="lazy">
+        </figure>
+        <figcaption class="fig">FIG. 3 — The robot and its target</figcaption>
+        <figure style="max-width:320px">
+            <img src="images/web/fetch-04-robot.jpg" width="1125" height="2000" alt="Portrait photo of the LeKiwi mobile base with its robotic arm" loading="lazy">
+        </figure>
+        <figcaption class="fig">FIG. 4 — The LeKiwi mobile base and arm</figcaption>
+
+        <h2>How it works</h2>
+        <ol>
+            <li>You type an object's name, such as &ldquo;water bottle&rdquo;.</li>
+            <li><strong>YOLOE</strong> finds it in the camera image and outlines it. No extra training was needed.</li>
+            <li><strong>ORB-SLAM3</strong> tracks the camera and builds a 3D point map. One camera can't judge real size, so known distances set the map's scale.</li>
+            <li>The map points inside the outline give the object's 3D position.</li>
+            <li>The robot drives until the object is in arm's reach (27 cm for the bottle, 19 cm for the tissue box) and measures again, up to three times.</li>
+            <li>Inverse kinematics plans a top-down grasp. The gripper reading shows whether it is holding the object or missed.</li>
+        </ol>
+        <div class="flowwrap">
+            <svg class="flow flow-h" viewBox="0 0 1260 250" role="img" aria-labelledby="flowh-t"><title id="flowh-t">Pipeline from a typed word to a grasp: the typed word and the front camera feed YOLOE and ORB-SLAM3, which feed the object locator, then the approach, the grasp planner and finally the LeKiwi wheels and arm.</title><rect class="fb fill" x="4" y="10" width="170" height="100" rx="4"/><text class="ft" x="18" y="38">Typed word</text><text class="fs" x="18" y="62">“water bottle”</text><rect class="fb fill" x="4" y="125" width="170" height="115" rx="4"/><text class="ft" x="18" y="153">Front camera</text><text class="fs" x="18" y="177">640×480</text><text class="fs" x="18" y="198">frames</text><path class="fa" d="M178 125H214"/><path class="fa" d="M205 118L214 125L205 132"/><rect class="fb" x="220" y="10" width="200" height="100" rx="4"/><text class="ft" x="234" y="38">YOLOE</text><text class="fs" x="234" y="62">Which object?</text><text class="fs" x="234" y="83">Its outline</text><rect class="fb" x="220" y="125" width="200" height="115" rx="4"/><text class="ft" x="234" y="153">ORB-SLAM3</text><text class="fs" x="234" y="177">Camera pose +</text><text class="fs" x="234" y="198">3D points</text><path class="fa" d="M424 125H460"/><path class="fa" d="M451 118L460 125L451 132"/><rect class="fb" x="466" y="45" width="190" height="160" rx="4"/><text class="ft" x="480" y="73">Object locator</text><text class="fs" x="480" y="97">Bottle center +</text><text class="fs" x="480" y="118">axis, in meters</text><path class="fa" d="M660 125H696"/><path class="fa" d="M687 118L696 125L687 132"/><rect class="fb" x="702" y="60" width="170" height="130" rx="4"/><text class="ft" x="716" y="88">Approach</text><text class="fs" x="716" y="112">Drive x/y to</text><text class="fs" x="716" y="133">27 cm away</text><path class="fa" d="M876 125H912"/><path class="fa" d="M903 118L912 125L903 132"/><rect class="fb" x="918" y="45" width="170" height="160" rx="4"/><text class="ft" x="932" y="73">Grasp planner</text><text class="fs" x="932" y="97">Top-down</text><text class="fs" x="932" y="118">grasp, arm IK</text><path class="fa" d="M1092 125H1128"/><path class="fa" d="M1119 118L1128 125L1119 132"/><rect class="fb fill" x="1134" y="60" width="122" height="130" rx="4"/><text class="ft" x="1148" y="88">LeKiwi</text><text class="fs" x="1148" y="112">Wheels +</text><text class="fs" x="1148" y="133">arm cmds</text></svg>
+            <svg class="flow flow-v" viewBox="0 0 340 704" role="img" aria-labelledby="flowv-t"><title id="flowv-t">Pipeline from a typed word to a grasp: the typed word and the front camera feed YOLOE and ORB-SLAM3, which feed the object locator, then the approach, the grasp planner and finally the LeKiwi wheels and arm.</title><rect class="fb fill" x="4" y="4" width="160" height="86" rx="4"/><text class="ft" x="18" y="32">Typed word</text><text class="fs" x="18" y="56">“water bottle”</text><rect class="fb fill" x="176" y="4" width="160" height="86" rx="4"/><text class="ft" x="190" y="32">Front camera</text><text class="fs" x="190" y="56">640×480 frames</text><path class="fa" d="M84 92V118"/><path class="fa" d="M77 109L84 118L91 109"/><path class="fa" d="M256 92V118"/><path class="fa" d="M249 109L256 118L263 109"/><rect class="fb" x="4" y="124" width="160" height="100" rx="4"/><text class="ft" x="18" y="152">YOLOE</text><text class="fs" x="18" y="176">Which object?</text><text class="fs" x="18" y="197">Its outline</text><rect class="fb" x="176" y="124" width="160" height="100" rx="4"/><text class="ft" x="190" y="152">ORB-SLAM3</text><text class="fs" x="190" y="176">Camera pose +</text><text class="fs" x="190" y="197">3D points</text><path class="fa" d="M170 226V256"/><path class="fa" d="M163 247L170 256L177 247"/><rect class="fb" x="4" y="262" width="332" height="80" rx="4"/><text class="ft" x="18" y="290">Object locator</text><text class="fs" x="18" y="314">Bottle center + axis, in meters</text><path class="fa" d="M170 344V374"/><path class="fa" d="M163 365L170 374L177 365"/><rect class="fb" x="4" y="380" width="332" height="80" rx="4"/><text class="ft" x="18" y="408">Approach</text><text class="fs" x="18" y="432">Drive x/y to 27 cm away</text><path class="fa" d="M170 462V492"/><path class="fa" d="M163 483L170 492L177 483"/><rect class="fb" x="4" y="498" width="332" height="80" rx="4"/><text class="ft" x="18" y="526">Grasp planner</text><text class="fs" x="18" y="550">Top-down grasp, arm IK</text><path class="fa" d="M170 580V610"/><path class="fa" d="M163 601L170 610L177 601"/><rect class="fb fill" x="4" y="616" width="332" height="80" rx="4"/><text class="ft" x="18" y="644">LeKiwi</text><text class="fs" x="18" y="668">Wheels + arm commands</text></svg>
+        </div>
+        <figcaption class="fig">FIG. 5 — From a typed word to a grasp</figcaption>
+        <figure style="max-width:643px">
+            <img src="images/web/fetch-01-bottle-detection.jpg" width="643" height="381" alt="The robot's camera view with the water bottle outlined by the detector" loading="lazy">
+        </figure>
+        <figcaption class="fig">FIG. 6 — The robot's camera view with the water bottle outlined</figcaption>
+        <figure style="max-width:237px">
+            <img src="images/web/fetch-02-tissue-box-detection.jpg" width="237" height="196" alt="The tissue box outlined by the detector in a small camera image" loading="lazy">
+        </figure>
+        <figcaption class="fig">FIG. 7 — The tissue box outlined</figcaption>
+        <figure>
+            <img src="images/web/fetch-09-grasp-path.jpg" width="1248" height="615" alt="Diagram of the arm's path to a grasp: over the object, above it, down in two steps, grasp, then lift" loading="lazy">
+        </figure>
+        <figcaption class="fig">FIG. 8 — The arm's path: over, above, down in two steps, grasp, lift</figcaption>
+
+        <h2>Results</h2>
+        <p>The robot picked up the bottle in 9 of 21 trials and the tissue box in 8 of 20. The success rates in the table count attempted grasps only, so they leave out the trials where the robot found the object but never planned a grasp.</p>
+        <div class="tablewrap">
+        <table class="dtable">
+            <caption>Results of the bottle and tissue box trials</caption>
+            <thead><tr><th scope="col"><span class="visually-hidden">Measure</span></th><th scope="col">Water bottle</th><th scope="col">Tissue box</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">Trials</th><td>21</td><td>20</td></tr>
+                <tr><th scope="row">Found</th><td>21</td><td>18</td></tr>
+                <tr><th scope="row">Picked up</th><td>9</td><td>8</td></tr>
+                <tr><th scope="row">Missed the grasp</th><td>3</td><td>10</td></tr>
+                <tr><th scope="row">Found, but no grasp planned</th><td>9</td><td>0</td></tr>
+                <tr><th scope="row">Success when it tried to grasp</th><td>9 of 12 (75%)</td><td>8 of 18 (44%)</td></tr>
+                <tr><th scope="row">Mean forward/backward error</th><td>5.4 cm</td><td>9.3 cm</td></tr>
+                <tr><th scope="row">Mean left/right error</th><td>1.6 cm</td><td>2.4 cm</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <figure style="max-width:560px">
+            <img src="images/web/fetch-06-bottle-positions.jpg" width="1400" height="1440" alt="Plot comparing the true positions of the bottle with the robot's estimates of them" loading="lazy">
+        </figure>
+        <figcaption class="fig">FIG. 9 — True bottle positions and the robot's estimates</figcaption>
+        <figure>
+            <img src="images/web/fetch-07-bottle-outcomes.jpg" width="1800" height="920" alt="Chart of the outcomes of the 21 water bottle trials" loading="lazy">
+        </figure>
+        <figcaption class="fig">FIG. 10 — Outcomes of 21 water bottle trials</figcaption>
+        <figure>
+            <img src="images/web/fetch-08-tissue-box-outcomes.jpg" width="1200" height="600" alt="Chart of the outcomes of the 20 tissue box trials" loading="lazy">
+        </figure>
+        <figcaption class="fig">FIG. 11 — Outcomes of 20 tissue box trials</figcaption>
+        <figure>
+            <video src="images/fetch-10-bottle-demo.mp4" poster="images/web/poster-fetch-10-bottle-demo.jpg" controls muted playsinline preload="none" aria-label="Bottle demo showing detection, grasp plan, pickup and put-down"></video>
+        </figure>
+        <figcaption class="fig">FIG. 12 — Bottle demo: detection, grasp plan, pickup and put-down. Edited to remove camera moves</figcaption>
+        <figure>
+            <video src="images/fetch-12-tissue-box-demo.mp4" poster="images/web/poster-fetch-12-tissue-box-demo.jpg" controls muted playsinline preload="none" aria-label="Tissue box practice run, with the robot's view on the left and the robot on the right"></video>
+        </figure>
+        <figcaption class="fig">FIG. 13 — Tissue box practice run. Left: what the robot sees. Right: the robot. Sped up 2x until the grasp</figcaption>
+        <p>In the tissue box video, the first mapping attempt fails and the robot restarts it.</p>
+
+        <h2>What we learned</h2>
+        <ul>
+            <li><strong>Distance was the weak link.</strong> Error grew as the object started farther away, and all three missed bottle grasps started 71 to 101 cm out.</li>
+            <li><strong>A good first measurement usually meant a good pickup.</strong> Pickups went 6 for 6 on the bottle when error was 10 cm or less, and 5 for 5 on the box at 6 cm or less.</li>
+            <li><strong>The box was harder</strong> because the detector often lost sight of it on the way in.</li>
+            <li><strong>Moving objects confused the map.</strong> Old positions stayed behind as &ldquo;ghost&rdquo; points.</li>
+            <li><strong>Next:</strong> a depth or stereo camera for better distance estimates.</li>
+        </ul>
+        <p class="takeaway">With one camera, the robot picked up the bottle in 9 of 21 trials. Distance was the weak link.</p>
+        <p><a class="btn btn-line" href="https://github.com/mec9865/ROB_Foundations_Final" target="_blank" rel="noopener">Code on GitHub <svg aria-hidden="true"><use href="#i-out"/></svg></a></p>
+
+        <div class="tags">
+            <span class="tag">LEKIWI</span><span class="tag">YOLOE</span><span class="tag">ORB-SLAM3</span><span class="tag">INVERSE KINEMATICS</span><span class="tag">COMPUTER VISION</span><span class="tag">MOBILE MANIPULATION</span>
+        </div>
+    </div>
+
+    <a class="next" href="fem-learning-tools.html">
+        <span><span class="next-lbl">NEXT SHEET · P-108</span><span class="next-name">Interactive FEM learning tools</span></span>
+        <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+</article>
+</main>
+
+<footer class="foot" style="max-width:1040px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)">
+    <p>© 2026 Mia Andreu</p>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#contact">Contact</a><a href="mia-andreu-resume.pdf" download>CV</a></nav>
+</footer>
+<script>
+(function(){
+    const plot=document.getElementById('plot');
+    const hs=[...document.querySelectorAll('.cs-body h2')];
+    hs.forEach(h=>{ if(h.getBoundingClientRect().top>innerHeight*0.85) h.classList.add('pre'); });
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.remove('pre')})},{threshold:.15,rootMargin:'0px 0px -10% 0px'});
+    hs.forEach(h=>io.observe(h));
+    let t=false;
+    function up(){ t=false; const h=document.documentElement.scrollHeight-innerHeight; plot.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'; }
+    addEventListener('scroll',()=>{ if(!t){ t=true; requestAnimationFrame(up); } },{passive:true});
+    up();
+})();
+</script>
+</body>
+</html>

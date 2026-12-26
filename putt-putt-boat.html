@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Putt-putt boat hood · Mia Andreu</title>
+    <meta name="description" content="We redesigned the hood on a steam-powered toy boat. Average speed was 83 ± 38% higher, but the cause is unproven. NYU Tandon Thermo-Fluids Practicum.">
+    <meta name="theme-color" content="#0E3F43">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="plot" id="plot" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L17 7M9 7h8v8"/></symbol>
+</svg>
+
+<header class="strip">
+    <a class="strip-home" href="index.html"><span class="bullet" aria-hidden="true">M</span><span class="strip-name">Mia Andreu</span></a>
+    <a class="strip-back" href="index.html#projects"><svg aria-hidden="true"><use href="#i-back"/></svg><span>Back to index</span></a>
+</header>
+
+<main class="cs-wrap">
+<article class="cs-sheet">
+    <div class="refs" aria-hidden="true">
+        <div class="t"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+        <div class="l"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+        <div class="r"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+        <div class="b"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+    </div>
+    <div class="cs-top">
+        <div>
+            <h1 class="cs-title">A hood for a putt-putt boat: faster, but why?</h1>
+            <p class="cs-lede">We redesigned the hood on a steam-powered toy boat. It went faster, and then we had to work out whether the hood was really why.</p>
+        </div>
+        <div class="cs-no"><b>P-109</b><span>Sheet 9 of 10</span></div>
+    </div>
+
+    <dl class="facts">
+        <div><dt>Station</dt><dd><span class="code">BKN</span> NYU Tandon, Brooklyn</dd></div>
+        <div><dt>When</dt><dd>Fall 2026</dd></div>
+        <div><dt>Where</dt><dd>Thermo-Fluids Practicum, NYU Tandon</dd></div>
+        <div><dt>Team</dt><dd>Mia Andreu, Ronit Gupta, Nicole Heselton</dd></div>
+        <div><dt>Method</dt><dd>Thermocouples, Schlieren imaging, load cell thrust tests, video speed tracking, CAD</dd></div>
+        </dl>
+
+    <figure class="cs-hero">
+        <img src="images/web/putt-putt-schematic.svg" width="1600" height="800" alt="Schematic line drawing of a toy steam boat with the hull, boiler and a hood over the boiler">
+    </figure>
+    <figcaption class="fig">FIG. 1 — Schematic of the idea, not the actual design</figcaption>
+
+    <div class="cs-body">
+        <h2>The idea</h2>
+        <p>Schlieren images showed hot gas escaping past the boiler. A hood holds that gas against the boiler for longer, so more heat should reach the water.</p>
+
+        <h2>The team</h2>
+        <p>Three of us did this for the Thermo-Fluids Practicum. I did a lot of the in-lab testing and the data analysis.</p>
+        <div class="team">
+            <div><strong>Mia Andreu</strong></div>
+            <div><strong>Ronit Gupta</strong></div>
+            <div><strong>Nicole Heselton</strong></div>
+        </div>
+
+        <h2>What we measured</h2>
+        <p>On the same hull, average speed was <strong>83 ± 38% higher</strong> with the new hood. That is a promising speed gain, but we can't say the hood caused it (see the next section).</p>
+        <p>We used thermocouples, Schlieren imaging, load cell thrust tests, video speed tracking and CAD.</p>
+
+        <h2>Why we don't claim the hood caused it</h2>
+        <p>Static thrust did not clearly rise. The ranges overlap.</p>
+        <div class="tablewrap">
+        <table class="dtable">
+            <caption>Static thrust, in millinewtons</caption>
+            <thead><tr><th scope="col">Condition</th><th scope="col">Static thrust</th></tr></thead>
+            <tbody>
+                <tr><th scope="row">With hood</th><td>2.44 to 3.08 mN</td></tr>
+                <tr><th scope="row">Without hood</th><td>1.90 to 3.47 mN</td></tr>
+            </tbody>
+        </table>
+        </div>
+        <ul>
+            <li>Flame size alone changed thrust by a factor of 1.83, and we didn't control it.</li>
+            <li>The no-hood runs were few, and at least one was probably still accelerating.</li>
+        </ul>
+        <p class="takeaway">The honest result is a promising speed gain (83 ± 38% higher) with an unproven cause.</p>
+
+        <h2>What I'd do next</h2>
+        <ul>
+            <li>Control the flame</li>
+            <li>Run more trials</li>
+            <li>Measure drag directly</li>
+        </ul>
+
+        <div class="tags">
+            <span class="tag">SCHLIEREN IMAGING</span><span class="tag">THERMOCOUPLES</span><span class="tag">LOAD CELL</span><span class="tag">THRUST</span><span class="tag">CAD</span><span class="tag">HEAT TRANSFER</span>
+        </div>
+    </div>
+
+    <a class="next" href="hanoi-digital-twin.html">
+        <span><span class="next-lbl">NEXT SHEET · P-101</span><span class="next-name">A digital twin for air quality at a Hanoi intersection</span></span>
+        <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+</article>
+</main>
+
+<footer class="foot" style="max-width:1040px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)">
+    <p>© 2026 Mia Andreu</p>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#contact">Contact</a><a href="mia-andreu-resume.pdf" download>CV</a></nav>
+</footer>
+<script>
+(function(){
+    const plot=document.getElementById('plot');
+    const hs=[...document.querySelectorAll('.cs-body h2')];
+    hs.forEach(h=>{ if(h.getBoundingClientRect().top>innerHeight*0.85) h.classList.add('pre'); });
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.remove('pre')})},{threshold:.15,rootMargin:'0px 0px -10% 0px'});
+    hs.forEach(h=>io.observe(h));
+    let t=false;
+    function up(){ t=false; const h=document.documentElement.scrollHeight-innerHeight; plot.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'; }
+    addEventListener('scroll',()=>{ if(!t){ t=true; requestAnimationFrame(up); } },{passive:true});
+    up();
+})();
+</script>
+</body>
+</html>

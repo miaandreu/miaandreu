@@ -276,6 +276,7 @@ h1,h2,h3,.no,.sno,.lbl,.btn,.tlink,.next-name,.strip-home,.strip-back,
 
 .cs-hero{border:1.5px solid var(--ink);margin-bottom:.4rem}
 .cs-hero img{width:100%;max-height:460px;object-fit:cover}
+.cs-hero video{width:100%;background:var(--ground)}
 figcaption.fig,.cs-hero figcaption{font-family:var(--m);font-size:.75rem;color:var(--dim);padding:.5rem .1rem 2rem;max-width:70ch}
 
 .cs-body{counter-reset:sec}
@@ -359,3 +360,27 @@ figcaption.fig,.cs-hero figcaption{font-family:var(--m);font-size:.75rem;color:v
 .n11{color:var(--sdg11)}
 .n4{color:var(--sdg4)}
 .visually-hidden{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ===== PROJECT PAGES ADDED FALL 2026: numbered steps, data table, pipeline diagram, tool list ===== */
+.cs-body ol{list-style:none;counter-reset:step;margin:0 0 1rem}
+.cs-body ol li{counter-increment:step;position:relative;padding-left:2.1rem;margin-bottom:.6rem}
+.cs-body ol li::before{content:counter(step);position:absolute;left:0;top:.15em;width:auto;height:auto;background:none;font-family:var(--m);font-weight:700;font-size:.85rem;color:var(--mark)}
+.tablewrap{overflow-x:auto;margin:1.25rem 0 1.5rem;max-width:700px}
+.dtable{border-collapse:collapse;width:100%;min-width:420px;font-size:.95rem;border-top:1.5px solid var(--ink)}
+.dtable caption{caption-side:top;text-align:left;font-family:var(--m);font-size:.75rem;color:var(--dim);padding:0 0 .5rem}
+.dtable th,.dtable td{padding:.55rem .75rem .55rem 0;border-bottom:1px solid var(--hair);text-align:left;vertical-align:top;line-height:1.35}
+.dtable thead th{font-family:var(--m);font-size:.72rem;letter-spacing:.06em;color:var(--mark)}
+.dtable tbody th{font-family:var(--f);font-weight:700;font-size:.95rem;letter-spacing:0;color:var(--ink)}
+.dtable td{font-family:var(--m);font-size:.9rem}
+.flowwrap{margin:1.5rem 0 .4rem;max-width:100%}
+.flow{width:100%;height:auto;display:block;color:var(--ink)}
+.flow-v{display:none;max-width:420px}
+.flow .fb{fill:none;stroke:var(--ink);stroke-width:1.5}
+.flow .fb.fill{fill:color-mix(in srgb,var(--ink) 10%,var(--ground))}
+.flow .ft{fill:var(--mark);font-family:var(--d);font-weight:700;font-size:23px}
+.flow .fs{fill:var(--ink);font-family:var(--f);font-size:19px}
+.flow .fa{fill:none;stroke:var(--mark);stroke-width:2.25;stroke-linecap:round;stroke-linejoin:round}
+@media (max-width:900px){.flow-h{display:none}.flow-v{display:block}}
+.tools-spec dd .btn{margin-top:.8rem}
+.tool-stack{font-family:var(--m);font-size:.75rem;color:var(--dim)}
+.cs-body video{background:var(--ground)}

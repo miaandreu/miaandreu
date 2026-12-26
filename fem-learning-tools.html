@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive FEM learning tools · Mia Andreu</title>
+    <meta name="description" content="Browser tools that show every step of a finite element solution: frames, triangular elements, heat conduction and trusses. Built for ME-UY 4214 at NYU Tandon.">
+    <meta name="theme-color" content="#0E3F43">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Arimo:wght@400;500;700&family=Atkinson+Hyperlegible+Next:wght@400;500;700&family=B612+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div class="plot" id="plot" aria-hidden="true"></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <symbol id="i-back" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M20 12H5M11 6l-6 6 6 6"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 6l6 6-6 6"/></symbol>
+    <symbol id="i-out" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.25" stroke-linecap="round" stroke-linejoin="round"><path d="M8 16L17 7M9 7h8v8"/></symbol>
+</svg>
+
+<header class="strip">
+    <a class="strip-home" href="index.html"><span class="bullet" aria-hidden="true">M</span><span class="strip-name">Mia Andreu</span></a>
+    <a class="strip-back" href="index.html#projects"><svg aria-hidden="true"><use href="#i-back"/></svg><span>Back to index</span></a>
+</header>
+
+<main class="cs-wrap">
+<article class="cs-sheet">
+    <div class="refs" aria-hidden="true">
+        <div class="t"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+        <div class="l"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+        <div class="r"><span>A</span><span>B</span><span>C</span><span>D</span></div>
+        <div class="b"><span>1</span><span>2</span><span>3</span><span>4</span><span>5</span><span>6</span></div>
+    </div>
+    <div class="cs-top">
+        <div>
+            <h1 class="cs-title">FEM tools that show every step, not just the answer</h1>
+            <p class="cs-lede">Browser tools that show every step of a finite element solution, not just the final number.</p>
+        </div>
+        <div class="cs-no"><b>P-108</b><span>Sheet 8 of 10</span></div>
+    </div>
+
+    <dl class="facts">
+        <div><dt>Station</dt><dd><span class="code">BKN</span> NYU Tandon, Brooklyn</dd></div>
+        <div><dt>When</dt><dd>Fall 2026</dd></div>
+        <div><dt>Where</dt><dd>ME-UY 4214 Finite Element Method, NYU Tandon</dd></div>
+        <div><dt>Team</dt><dd>Individual assignments</dd></div>
+        <div><dt>Method</dt><dd>Step-by-step finite element solutions in the browser</dd></div>
+        <div><dt>Tool</dt><dd>React, TypeScript, KaTeX, SVG, three.js, Vitest</dd></div>
+        </dl>
+
+    <figure class="cs-hero">
+        <img src="images/web/fem-tools-drawing.svg" width="1600" height="800" alt="Line drawing of a four-node frame with a load arrow beside a small triangular mesh with one element shaded">
+    </figure>
+    <figcaption class="fig">FIG. 1 — Schematic of a frame and a triangular mesh, the two kinds of model the tools solve</figcaption>
+
+    <div class="cs-body">
+        <h2>The idea</h2>
+        <p>Most FEM software gives you an answer. These tools walk through the method like a worked textbook solution that updates to whatever structure you build, so each result can be traced back through the steps. They make no AI calls when running.</p>
+        <p>I built them as individual assignments for ME-UY 4214 Finite Element Method at NYU Tandon. Each one is a live page you can open and use.</p>
+
+        <h2>The tools</h2>
+        <dl class="spec tools-spec">
+            <div><dt>2D and 3D frames</dt><dd>Define a frame in tables and the tool shows the stiffness-method solution for your numbers, step by step.<br><span class="tool-stack">React, TypeScript, KaTeX, SVG, three.js, Vitest</span><br><a class="btn btn-solid" href="https://miaandreu.github.io/FEM-2.0/" target="_blank" rel="noopener">Open the tool <svg aria-hidden="true"><use href="#i-out"/></svg><span class="visually-hidden"> (2D and 3D frames, opens in a new tab)</span></a></dd></div>
+            <div><dt>Triangular elements</dt><dd>Plane stress and plane strain with constant-strain triangles, worked step by step.<br><span class="tool-stack">React, TypeScript, KaTeX, SVG, Vitest</span><br><a class="btn btn-solid" href="https://miaandreu.github.io/Assignment-3/" target="_blank" rel="noopener">Open the tool <svg aria-hidden="true"><use href="#i-out"/></svg><span class="visually-hidden"> (Triangular elements, opens in a new tab)</span></a></dd></div>
+            <div><dt>1D and 2D heat conduction</dt><dd>Steady-state heat conduction, shown as a worked solution that updates with your input.<br><span class="tool-stack">React, TypeScript, KaTeX, SVG, Vitest</span><br><a class="btn btn-solid" href="https://miaandreu.github.io/Assignment-4/" target="_blank" rel="noopener">Open the tool <svg aria-hidden="true"><use href="#i-out"/></svg><span class="visually-hidden"> (1D and 2D heat conduction, opens in a new tab)</span></a></dd></div>
+            <div><dt>2D and 3D trusses</dt><dd>A tutor that walks through the full finite element solution of pin-jointed trusses, one stage at a time.<br><span class="tool-stack">JavaScript, KaTeX</span><br><a class="btn btn-solid" href="https://miaandreu.github.io/fem-truss-tutor/" target="_blank" rel="noopener">Open the tool <svg aria-hidden="true"><use href="#i-out"/></svg><span class="visually-hidden"> (2D and 3D trusses, opens in a new tab)</span></a></dd></div>
+        </dl>
+
+        <h2>How they were made</h2>
+        <p>Designed and specified by me, built with Claude Code, checked against textbook examples.</p>
+        <p class="takeaway">Each tool shows its working, so a wrong answer can be found by reading the steps instead of trusting the final number.</p>
+
+        <div class="tags">
+            <span class="tag">FINITE ELEMENT METHOD</span><span class="tag">REACT</span><span class="tag">TYPESCRIPT</span><span class="tag">KATEX</span><span class="tag">THREE.JS</span><span class="tag">TEACHING TOOLS</span>
+        </div>
+    </div>
+
+    <a class="next" href="putt-putt-boat.html">
+        <span><span class="next-lbl">NEXT SHEET · P-109</span><span class="next-name">Putt-putt boat hood</span></span>
+        <svg aria-hidden="true"><use href="#i-arrow"/></svg>
+    </a>
+</article>
+</main>
+
+<footer class="foot" style="max-width:1040px;margin:0 auto;padding-left:var(--gutter);padding-right:var(--gutter)">
+    <p>© 2026 Mia Andreu</p>
+    <nav aria-label="Footer"><a href="index.html">Home</a><a href="index.html#contact">Contact</a><a href="mia-andreu-resume.pdf" download>CV</a></nav>
+</footer>
+<script>
+(function(){
+    const plot=document.getElementById('plot');
+    const hs=[...document.querySelectorAll('.cs-body h2')];
+    hs.forEach(h=>{ if(h.getBoundingClientRect().top>innerHeight*0.85) h.classList.add('pre'); });
+    const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting)e.target.classList.remove('pre')})},{threshold:.15,rootMargin:'0px 0px -10% 0px'});
+    hs.forEach(h=>io.observe(h));
+    let t=false;
+    function up(){ t=false; const h=document.documentElement.scrollHeight-innerHeight; plot.style.transform='scaleX('+(h>0?Math.min(1,scrollY/h):0)+')'; }
+    addEventListener('scroll',()=>{ if(!t){ t=true; requestAnimationFrame(up); } },{passive:true});
+    up();
+})();
+</script>
+</body>
+</html>
